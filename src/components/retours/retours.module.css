@@ -1,0 +1,126 @@
+.form {
+  display: grid;
+  gap: var(--e4);
+  max-width: 640px;
+  padding: var(--e5) var(--e4);
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre);
+}
+
+.groupe {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--e2);
+}
+
+.groupe legend,
+.legende {
+  font-weight: 700;
+  margin-bottom: var(--e2);
+}
+
+/* Étoiles : on colore l'étoile choisie et toutes celles avant elle */
+.etoiles {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.etoile {
+  cursor: pointer;
+  color: var(--bordure);
+  transition: transform 0.15s var(--sortie-douce), color 0.15s;
+}
+
+.etoile input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.etoile:hover,
+.etoile:hover ~ .etoile,
+.etoile:has(input:checked),
+.etoile:has(input:checked) ~ .etoile {
+  color: #f2b705;
+}
+
+.etoile:has(input:focus-visible) {
+  outline: 3px solid var(--vert-naturel);
+  border-radius: 6px;
+}
+
+.etoile:active {
+  transform: scale(0.85);
+}
+
+.cache {
+  position: absolute;
+  left: -9999px;
+}
+
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 var(--e4);
+  border: 1.5px solid var(--bordure);
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pastille:has(input:checked) {
+  border-color: var(--vert-foret);
+  background: var(--vert-clair);
+}
+
+.pastille input {
+  accent-color: var(--vert-foret);
+  width: 18px;
+  height: 18px;
+}
+
+.texte {
+  width: 100%;
+  padding: var(--e3) var(--e4);
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--rayon-bouton);
+  font-size: 16px;
+  resize: vertical;
+}
+
+.erreur {
+  margin: 0;
+  padding: var(--e2) var(--e3);
+  border-radius: 10px;
+  background: var(--verifier-fond);
+  color: var(--verifier-texte);
+  font-weight: 600;
+}
+
+.merci {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  max-width: 640px;
+  padding: var(--e5);
+  border-radius: var(--rayon-carte);
+  background: var(--vert-clair);
+  color: var(--normal-texte);
+  font-weight: 700;
+  font-size: 17px;
+}

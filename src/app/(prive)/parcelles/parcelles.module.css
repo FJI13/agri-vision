@@ -1,0 +1,166 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+
+.groupe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e3);
+}
+
+.groupeTete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--e3);
+  padding-bottom: var(--e2);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.groupeNom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--police-etiquette), serif;
+  font-variant: small-caps;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  color: var(--vert-foret);
+}
+
+.lieu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--gris);
+}
+
+.modifier {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.modifier:hover {
+  background: var(--vert-clair);
+}
+
+.ajout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e2);
+  min-height: 96px;
+  padding: var(--e4);
+  border: 2px dashed var(--bordure);
+  border-radius: var(--rayon-carte);
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.ajout:hover {
+  border-color: var(--vert-naturel);
+  background: var(--vert-clair);
+}
+
+/* Formulaires (création / modification) */
+.formulaire {
+  max-width: 640px;
+  padding: var(--e5) var(--e4);
+}
+
+.retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.danger {
+  max-width: 640px;
+  padding: var(--e4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  border-color: var(--verifier-fond);
+}
+
+.danger p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--gris);
+  flex: 1 1 260px;
+}
+
+.boutonDanger {
+  border-color: var(--erreur);
+  background: transparent;
+  color: var(--erreur);
+}
+
+.boutonDanger:hover {
+  background: var(--verifier-fond);
+}
+
+.danger summary {
+  list-style: none;
+  width: fit-content;
+}
+
+.danger summary::-webkit-details-marker {
+  display: none;
+}
+
+.danger[open] summary {
+  display: none;
+}
+
+.confirmer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e3);
+  width: 100%;
+  animation: entree 0.3s var(--sortie-douce);
+}
+
+.boutonDangerPlein {
+  border-color: var(--erreur);
+  background: var(--erreur);
+}
+
+.boutonDangerPlein:hover {
+  background: #8f1e18;
+}
+
+@keyframes entree {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (min-width: 900px) {
+  .formulaire {
+    padding: var(--e6);
+  }
+}

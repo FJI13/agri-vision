@@ -1,0 +1,398 @@
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  padding: var(--e3) var(--e4);
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.barre img {
+  height: 36px;
+  width: auto;
+}
+
+.barreLiens {
+  display: flex;
+  gap: var(--e2);
+}
+
+.lienDiscret {
+  display: none;
+}
+
+.hero {
+  display: grid;
+  gap: var(--e6);
+  align-items: center;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--e5) var(--e4) var(--e7);
+}
+
+.texte {
+  display: grid;
+  gap: var(--e4);
+}
+
+.texte > * {
+  animation: monte 0.7s var(--sortie-douce) both;
+}
+
+.texte > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.texte > :nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.texte > :nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+.grandTitre {
+  font-size: 46px;
+}
+
+.grandeAccroche {
+  font-size: 30px;
+}
+
+.intro {
+  margin: 0;
+  font-size: 17px;
+  max-width: 520px;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e3);
+}
+
+.cta a {
+  min-height: 56px;
+}
+
+/* Démonstration : le scan d'une feuille, comme dans l'application */
+.demo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(11, 102, 35, 0.22);
+  animation: monte 0.9s 0.2s var(--sortie-douce) both;
+}
+
+.demo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coin {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border: 4px solid var(--blanc);
+  animation: resserre 1.2s 0.6s var(--sortie-douce) both;
+}
+
+.coin1 {
+  top: 16px;
+  left: 16px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 12px;
+  --dx: -24px;
+  --dy: -24px;
+}
+
+.coin2 {
+  top: 16px;
+  right: 16px;
+  border-left: 0;
+  border-bottom: 0;
+  border-top-right-radius: 12px;
+  --dx: 24px;
+  --dy: -24px;
+}
+
+.coin3 {
+  bottom: 16px;
+  left: 16px;
+  border-right: 0;
+  border-top: 0;
+  border-bottom-left-radius: 12px;
+  --dx: -24px;
+  --dy: 24px;
+}
+
+.coin4 {
+  bottom: 16px;
+  right: 16px;
+  border-left: 0;
+  border-top: 0;
+  border-bottom-right-radius: 12px;
+  --dx: 24px;
+  --dy: 24px;
+}
+
+.scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--vert-citron);
+  box-shadow: 0 0 18px 6px rgba(166, 226, 46, 0.55);
+  animation: balaye 2.6s 1.2s ease-in-out infinite;
+  opacity: 0;
+}
+
+.pixel {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--vert-citron);
+  border-radius: 2px;
+  opacity: 0;
+  animation: clignote 2.6s calc(1.2s + var(--d)) ease-in-out infinite;
+}
+
+.cercle {
+  position: absolute;
+  left: 30%;
+  top: 30%;
+  width: 26%;
+  aspect-ratio: 1;
+  border: 3px dashed var(--vert-citron);
+  border-radius: 50%;
+  opacity: 0;
+  animation: entoure 0.6s 2.4s var(--sortie-douce) forwards;
+}
+
+.bulle {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  padding: var(--e3) var(--e4);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  animation: monte 0.6s 2.8s var(--sortie-douce) forwards;
+}
+
+.bulle strong {
+  display: block;
+  font-size: 15px;
+}
+
+.bulle span {
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.pastille {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surveiller-fond);
+  color: var(--surveiller-texte) !important;
+  font-weight: 700;
+  font-size: 12px !important;
+  white-space: nowrap;
+}
+
+/* Étapes */
+.etapes {
+  background: var(--blanc);
+  border-top: 1px solid var(--bordure);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.etapesDedans {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--e7) var(--e4);
+  display: grid;
+  gap: var(--e5);
+}
+
+.etapesDedans > h2 {
+  font-size: 36px;
+  text-align: center;
+}
+
+.grille {
+  display: grid;
+  gap: var(--e4);
+}
+
+.etape {
+  display: grid;
+  gap: var(--e2);
+  padding: var(--e5);
+  border-radius: var(--rayon-carte);
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+}
+
+.etapeIcone {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--vert-foret);
+  color: var(--blanc);
+}
+
+.etape h3 {
+  margin: var(--e2) 0 0;
+  font-family: var(--police-etiquette), serif;
+  font-variant: small-caps;
+  font-size: 22px;
+  color: var(--vert-foret);
+}
+
+.etape p {
+  margin: 0;
+  color: var(--gris);
+}
+
+.honnete {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: var(--e7) var(--e4);
+  text-align: center;
+  display: grid;
+  gap: var(--e3);
+  justify-items: center;
+}
+
+.grandeCitation {
+  font-size: 34px;
+  line-height: 1.3;
+}
+
+.honnete p {
+  margin: 0;
+  color: var(--gris);
+}
+
+.pied {
+  margin-top: auto;
+  background: var(--vert-foret);
+  color: var(--blanc);
+  padding: var(--e6) var(--e4);
+  display: grid;
+  justify-items: center;
+  gap: var(--e3);
+  text-align: center;
+  font-size: 14px;
+}
+
+.pied img {
+  width: 200px;
+  height: auto;
+}
+
+@media (min-width: 900px) {
+  .lienDiscret {
+    display: inline-flex;
+  }
+
+  .hero {
+    grid-template-columns: 1.05fr 1fr;
+    padding: var(--e7) var(--e5) var(--e8);
+  }
+
+  .grandTitre {
+    font-size: 68px;
+  }
+
+  .grandeAccroche {
+    font-size: 40px;
+  }
+
+  .grille {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes resserre {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+@keyframes balaye {
+  0% {
+    top: 0;
+    opacity: 1;
+  }
+  50% {
+    top: calc(100% - 3px);
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes clignote {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  30% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  60% {
+    opacity: 0;
+  }
+}
+
+@keyframes entoure {
+  from {
+    opacity: 0;
+    transform: scale(1.6) rotate(-40deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

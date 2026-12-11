@@ -1,0 +1,416 @@
+.zone {
+  display: grid;
+  gap: var(--e5);
+  align-items: start;
+}
+
+.colonne {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e3);
+  animation: monte 0.5s 0.1s var(--sortie-douce) both;
+}
+
+.etiquette {
+  font-family: var(--police-etiquette), serif;
+  font-variant: small-caps;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  margin-top: var(--e2);
+}
+
+.selectBloc {
+  position: relative;
+}
+
+.selectIcone {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--vert-naturel);
+  pointer-events: none;
+}
+
+.select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 44px 0 44px;
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--rayon-bouton);
+  font-size: 16px;
+  appearance: none;
+  cursor: pointer;
+  background: var(--blanc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%230B6623' d='M213.7 101.7l-80 80a8 8 0 0 1-11.4 0l-80-80a8 8 0 0 1 11.4-11.4L128 164.7l74.3-74.4a8 8 0 0 1 11.4 11.4Z'/%3E%3C/svg%3E") no-repeat right 14px center;
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--vert-naturel);
+  box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.18);
+}
+
+.boutonsPhoto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e3);
+}
+
+.prendre,
+.galerie {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--e2);
+  min-height: 112px;
+  padding: var(--e3);
+  border-radius: var(--rayon-carte);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s var(--sortie-douce), background 0.2s;
+}
+
+.prendre {
+  border: 0;
+  background: var(--vert-foret);
+  color: var(--blanc);
+}
+
+.galerie {
+  border: 2px solid var(--vert-foret);
+  background: var(--blanc);
+  color: var(--vert-foret);
+}
+
+.prendre:active,
+.galerie:active {
+  transform: scale(0.96);
+}
+
+.galerie:hover {
+  background: var(--vert-clair);
+}
+
+.aide {
+  margin: 0;
+  font-size: 14px;
+  color: var(--gris);
+}
+
+.erreur {
+  display: flex;
+  gap: var(--e2);
+  align-items: flex-start;
+  margin: 0;
+  padding: var(--e3) var(--e4);
+  border-radius: var(--rayon-bouton);
+  background: var(--verifier-fond);
+  color: var(--verifier-texte);
+  font-weight: 600;
+  font-size: 15px;
+  animation: secoue 0.4s;
+}
+
+.erreur svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.lancer {
+  min-height: 56px;
+  margin-top: var(--e2);
+}
+
+.mention {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--gris);
+}
+
+.apercu {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--rayon-carte);
+  overflow: hidden;
+  background: var(--vert-clair);
+  border: 2px dashed var(--bordure);
+  display: grid;
+  place-items: center;
+  animation: monte 0.5s 0.2s var(--sortie-douce) both;
+}
+
+.apercuPlein {
+  border: 0;
+  box-shadow: var(--ombre);
+}
+
+.apercu img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: zoomDoux 0.6s var(--sortie-douce);
+}
+
+.apercuVide {
+  display: grid;
+  justify-items: center;
+  gap: var(--e2);
+  padding: var(--e4);
+  text-align: center;
+  color: var(--vert-naturel);
+  font-size: 15px;
+}
+
+.changer {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--vert-foret);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ---------------- Le moment spectacle ---------------- */
+.spectacle {
+  display: grid;
+  justify-items: center;
+  gap: var(--e4);
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  animation: monte 0.4s var(--sortie-douce);
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(11, 102, 35, 0.25);
+}
+
+.scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85);
+}
+
+.coin {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--blanc);
+  animation: resserre 0.9s var(--sortie-douce) both, respire 1.8s 0.9s ease-in-out infinite;
+}
+
+.c1 { top: 14px; left: 14px; border-right: 0; border-bottom: 0; border-top-left-radius: 12px; --dx: -40px; --dy: -40px; --rx: 4px; --ry: 4px; }
+.c2 { top: 14px; right: 14px; border-left: 0; border-bottom: 0; border-top-right-radius: 12px; --dx: 40px; --dy: -40px; --rx: -4px; --ry: 4px; }
+.c3 { bottom: 14px; left: 14px; border-right: 0; border-top: 0; border-bottom-left-radius: 12px; --dx: -40px; --dy: 40px; --rx: 4px; --ry: -4px; }
+.c4 { bottom: 14px; right: 14px; border-left: 0; border-top: 0; border-bottom-right-radius: 12px; --dx: 40px; --dy: 40px; --rx: -4px; --ry: -4px; }
+
+.scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--vert-citron);
+  box-shadow: 0 0 20px 8px rgba(166, 226, 46, 0.5);
+  animation: balaye 2.2s ease-in-out infinite alternate;
+}
+
+.scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 70px;
+  background: linear-gradient(to top, rgba(166, 226, 46, 0.25), transparent);
+}
+
+.pixel {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--vert-citron);
+  opacity: 0;
+  animation: clignote 2.4s ease-in-out infinite;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: var(--blanc);
+  animation: flash 0.7s ease-out forwards;
+}
+
+.texteSpectacle {
+  text-align: center;
+}
+
+.titreSpectacle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--vert-foret);
+}
+
+.points i {
+  font-style: normal;
+  animation: point 1.2s infinite;
+}
+
+.points i:nth-child(2) { animation-delay: 0.2s; }
+.points i:nth-child(3) { animation-delay: 0.4s; }
+
+.sousTitre {
+  margin: 2px 0 0;
+  color: var(--gris);
+  font-size: 15px;
+}
+
+.etapes {
+  list-style: none;
+  margin: 0;
+  padding: var(--e4) var(--e5);
+  display: grid;
+  gap: var(--e3);
+  width: 100%;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+}
+
+.etape {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  color: var(--gris);
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.puce {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--bordure);
+  flex-shrink: 0;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s var(--sortie-douce);
+}
+
+.mini {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bordure);
+}
+
+.active {
+  color: var(--ardoise);
+}
+
+.active .puce {
+  border-color: var(--vert-naturel);
+}
+
+.active .mini {
+  background: var(--vert-naturel);
+  animation: respireMini 1s ease-in-out infinite;
+}
+
+.faite {
+  color: var(--vert-foret);
+}
+
+.faite .puce {
+  background: var(--vert-naturel);
+  border-color: var(--vert-naturel);
+  color: var(--blanc);
+  animation: coche 0.4s var(--sortie-douce);
+}
+
+.patience {
+  margin: 0;
+  font-size: 14px;
+  color: var(--gris);
+}
+
+@media (min-width: 900px) {
+  .zone {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: var(--e6);
+  }
+}
+
+@keyframes monte {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes zoomDoux {
+  from { transform: scale(1.06); opacity: 0.6; }
+}
+
+@keyframes resserre {
+  from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3); }
+}
+
+@keyframes respire {
+  50% { transform: translate(var(--rx), var(--ry)); }
+}
+
+@keyframes balaye {
+  from { top: 0; }
+  to { top: calc(100% - 3px); }
+}
+
+@keyframes clignote {
+  0%, 100% { opacity: 0; transform: scale(0.3); }
+  25% { opacity: 1; transform: scale(1); }
+  55% { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes flash {
+  from { opacity: 0.85; }
+  to { opacity: 0; }
+}
+
+@keyframes point {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+@keyframes respireMini {
+  50% { transform: scale(1.6); }
+}
+
+@keyframes coche {
+  0% { transform: scale(0.5); }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes secoue {
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}

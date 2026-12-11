@@ -1,0 +1,156 @@
+.rond {
+  width: var(--tactile);
+  height: var(--tactile);
+  border-radius: var(--rayon-bouton);
+  display: grid;
+  place-items: center;
+  background: var(--vert-clair);
+  color: var(--vert-foret);
+}
+
+.ligne {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  min-height: 52px;
+  padding: 0 var(--e4);
+  border-radius: var(--rayon-bouton);
+  color: var(--ardoise);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.ligne:hover {
+  background: rgba(232, 245, 233, 0.55);
+}
+
+.ligne .icone {
+  color: var(--vert-naturel);
+}
+
+.icone {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.sonne svg {
+  transform-origin: 50% 0;
+  animation: sonne 1s 0.8s ease-in-out 2;
+  color: var(--vert-foret);
+}
+
+.badge {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--verifier-texte);
+  color: var(--blanc);
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--blanc);
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Page */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+
+.liste {
+  display: grid;
+  gap: var(--e3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notif {
+  width: 100%;
+  display: flex;
+  gap: var(--e3);
+  align-items: flex-start;
+  padding: var(--e4);
+  text-align: left;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: transform 0.2s var(--sortie-douce);
+}
+
+.notif:hover {
+  transform: translateY(-2px);
+}
+
+.nonLue {
+  border-left: 5px solid var(--vert-naturel);
+}
+
+.lue {
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+.pastille {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--vert-clair);
+  color: var(--vert-foret);
+}
+
+.t_a_verifier {
+  background: var(--verifier-fond);
+  color: var(--verifier-texte);
+}
+
+.t_rappel_suivi {
+  background: var(--surveiller-fond);
+  color: var(--surveiller-texte);
+}
+
+.texte {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.texte strong {
+  font-size: 16px;
+}
+
+.texte span {
+  font-size: 14px;
+  color: var(--gris);
+}
+
+.date {
+  font-size: 12px !important;
+}
+
+@keyframes sonne {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(14deg); }
+  40% { transform: rotate(-12deg); }
+  60% { transform: rotate(8deg); }
+  80% { transform: rotate(-4deg); }
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+}

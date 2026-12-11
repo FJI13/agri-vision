@@ -1,0 +1,201 @@
+.tuiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e3);
+}
+
+.tuile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: var(--e4) var(--e3);
+  min-height: 120px;
+  border-radius: var(--rayon-carte);
+  border: 1px solid var(--bordure);
+  background: var(--blanc);
+  box-shadow: var(--ombre);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s var(--sortie-douce);
+}
+
+.tuile:hover {
+  transform: translateY(-3px);
+}
+
+.tuileAlerte {
+  background: var(--surveiller-fond);
+  border-color: transparent;
+}
+
+.tuileIcone {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--vert-clair);
+  color: var(--vert-foret);
+}
+
+.tuileAlerte .tuileIcone {
+  background: var(--blanc);
+  color: var(--surveiller-texte);
+}
+
+.chiffre {
+  font-family: var(--police-etiquette), serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--vert-foret);
+}
+
+.tuileAlerte .chiffre,
+.tuileAlerte .libelle {
+  color: var(--surveiller-texte);
+}
+
+.libelle {
+  font-family: var(--police-etiquette), serif;
+  font-variant: small-caps;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--ardoise);
+}
+
+.hectares {
+  display: none;
+}
+
+.analyserMobile {
+  width: 100%;
+  min-height: 56px;
+}
+
+.analyserOrdi {
+  display: none;
+  min-height: 56px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e4);
+}
+
+.sectionTete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e3);
+}
+
+.sectionTete h2 {
+  font-size: 28px;
+}
+
+.sectionTete a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bas {
+  display: grid;
+  gap: var(--e4);
+}
+
+.citation {
+  display: grid;
+  place-items: center;
+  padding: var(--e6) var(--e5);
+  border-radius: var(--rayon-carte);
+  background: var(--vert-clair);
+  text-align: center;
+  font-size: 30px;
+  line-height: 1.35;
+}
+
+.etapes {
+  display: grid;
+  gap: var(--e3);
+  counter-reset: etape;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.etape {
+  display: flex;
+  gap: var(--e3);
+  align-items: flex-start;
+  padding: var(--e4);
+}
+
+.etapeNum {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--vert-foret);
+  color: var(--blanc);
+  font-weight: 700;
+}
+
+.etapeFaite .etapeNum {
+  background: var(--vert-naturel);
+}
+
+.etape h3 {
+  margin: 0 0 2px;
+  font-size: 17px;
+}
+
+.etape p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--gris);
+}
+
+.etape a {
+  margin-top: var(--e2);
+}
+
+@media (min-width: 900px) {
+  .tuiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--e4);
+  }
+
+  .tuile {
+    padding: var(--e4);
+  }
+
+  .chiffre {
+    font-size: 40px;
+  }
+
+  .hectares {
+    display: flex;
+  }
+
+  .analyserMobile {
+    display: none;
+  }
+
+  .analyserOrdi {
+    display: inline-flex;
+  }
+
+  .bas {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}

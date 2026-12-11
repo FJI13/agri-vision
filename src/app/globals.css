@@ -1,0 +1,163 @@
+/* AGRI VISION · jetons de design (palette « Vert Technologique », voir DECISIONS.md) */
+:root {
+  --vert-foret: #0b6623;
+  --vert-naturel: #4caf50;
+  --vert-citron: #a6e22e; /* jamais en texte sur fond clair */
+  --vert-clair: #e8f5e9;
+  --ardoise: #2e3a46;
+  --blanc: #ffffff;
+  --fond: #f6faf6;
+  --bordure: #ddebdd;
+  --gris: #5f6b76;
+
+  --normal-texte: #1b5e20;
+  --normal-fond: #e8f5e9;
+  --surveiller-texte: #8a5a00;
+  --surveiller-fond: #fff1c9;
+  --verifier-texte: #b3261e;
+  --verifier-fond: #fde7e7;
+  --erreur: #b3261e;
+
+  --police-texte: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  --rayon-carte: 14px;
+  --rayon-bouton: 12px;
+  --rayon-pastille: 999px;
+  --ombre: 0 1px 2px rgba(46, 58, 70, 0.06), 0 4px 16px rgba(46, 58, 70, 0.06);
+  --tactile: 48px;
+
+  --e1: 4px;
+  --e2: 8px;
+  --e3: 12px;
+  --e4: 16px;
+  --e5: 24px;
+  --e6: 32px;
+  --e7: 48px;
+  --e8: 64px;
+
+  --sortie-douce: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fond);
+  color: var(--ardoise);
+  font-family: var(--police-texte);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--vert-foret);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--vert-naturel);
+  outline-offset: 2px;
+}
+
+/* Classes de base */
+.titre {
+  font-family: var(--police-titre), cursive;
+  text-transform: uppercase;
+  color: var(--vert-foret);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  margin: 0;
+}
+
+.accroche {
+  font-family: var(--police-accroche), cursive;
+  color: var(--vert-naturel);
+  font-size: 22px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.citation {
+  font-family: var(--police-citation), cursive;
+  color: var(--vert-foret);
+}
+
+.etiquette {
+  font-family: var(--police-etiquette), serif;
+  font-variant: small-caps;
+  font-weight: 600;
+  color: var(--gris);
+  letter-spacing: 0.04em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e2);
+  min-height: var(--tactile);
+  padding: 0 var(--e5);
+  border-radius: var(--rayon-bouton);
+  border: 1.5px solid var(--vert-foret);
+  background: var(--vert-foret);
+  color: var(--blanc);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s var(--sortie-douce), background 0.2s;
+}
+
+.btn:hover {
+  background: #095a1e;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-contour {
+  background: transparent;
+  color: var(--vert-foret);
+}
+
+.btn-contour:hover {
+  background: var(--vert-clair);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

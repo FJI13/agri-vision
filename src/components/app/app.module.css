@@ -1,0 +1,346 @@
+/* Coquille de l'application (maquette : .av-app, .av-side, .av-top, .av-bottom) */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.cote {
+  display: none;
+}
+
+.haut {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  min-height: 64px;
+  padding: var(--e2) var(--e4);
+  background: var(--blanc);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.hautLogo {
+  flex: 1;
+  min-width: 0;
+}
+
+.hautLogo img {
+  height: 32px;
+  width: auto;
+}
+
+.rond {
+  width: var(--tactile);
+  height: var(--tactile);
+  border-radius: var(--rayon-bouton);
+  display: grid;
+  place-items: center;
+  background: var(--vert-clair);
+  color: var(--vert-foret);
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  padding: 20px 16px calc(112px + env(safe-area-inset-bottom));
+}
+
+.contenu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e5);
+  animation: entree 0.45s var(--sortie-douce) both;
+}
+
+/* Barre du bas (téléphone) */
+.bas {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  background: var(--blanc);
+  border-top: 1px solid var(--bordure);
+  box-shadow: 0 -2px 12px rgba(46, 58, 70, 0.08);
+}
+
+.onglet {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 56px;
+  padding-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gris);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ongletIcone {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 30px;
+  border-radius: var(--rayon-pastille);
+  color: var(--vert-naturel);
+  transition: background 0.25s var(--sortie-douce), transform 0.15s;
+}
+
+.onglet:active .ongletIcone {
+  transform: scale(0.9);
+}
+
+.ongletActif {
+  color: var(--vert-foret);
+  font-weight: 700;
+}
+
+.ongletActif .ongletIcone {
+  background: var(--vert-clair);
+  color: var(--vert-foret);
+}
+
+.centre {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vert-foret);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.centreBouton {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-top: -30px;
+  border-radius: 50%;
+  background: var(--vert-foret);
+  color: var(--blanc);
+  border: 4px solid var(--blanc);
+  box-shadow: 0 6px 18px rgba(11, 102, 35, 0.35);
+  animation: souffle 2.8s ease-in-out infinite;
+  transition: transform 0.15s var(--sortie-douce);
+}
+
+.centre:active .centreBouton {
+  animation: none;
+  transform: scale(0.88);
+}
+
+/* Barre latérale (ordinateur) */
+@media (min-width: 900px) {
+  .app {
+    flex-direction: row;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .haut,
+  .bas {
+    display: none;
+  }
+
+  .cote {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    width: 264px;
+    height: 100dvh;
+    flex-shrink: 0;
+    padding: var(--e5) var(--e4);
+    background: var(--blanc);
+    border-right: 1px solid var(--bordure);
+  }
+
+  .defile {
+    flex: 1;
+    overflow-y: auto;
+    height: 100dvh;
+  }
+
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 48px 64px;
+  }
+
+  .contenu {
+    gap: var(--e6);
+  }
+}
+
+.coteLogo {
+  padding: 0 8px var(--e5);
+}
+
+.coteLogo img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+
+.liste {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Indicateur qui glisse jusqu'à l'élément actif */
+.indicateur {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 52px;
+  border-radius: var(--rayon-bouton);
+  background: var(--vert-clair);
+  transition: transform 0.45s var(--sortie-douce), opacity 0.2s;
+  pointer-events: none;
+}
+
+.lien {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  min-height: 52px;
+  padding: 0 var(--e4);
+  border-radius: var(--rayon-bouton);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ardoise);
+  text-decoration: none;
+  transition: color 0.2s, background 0.2s;
+}
+
+.lien svg {
+  color: var(--vert-naturel);
+  flex-shrink: 0;
+}
+
+.lien:hover {
+  background: rgba(232, 245, 233, 0.55);
+}
+
+.lienActif {
+  font-weight: 700;
+  color: var(--vert-foret);
+}
+
+.lienActif svg {
+  color: var(--vert-foret);
+}
+
+.lienAnalyser {
+  margin: 8px 0;
+  font-weight: 700;
+  background: var(--vert-foret);
+  color: var(--blanc);
+  box-shadow: 0 1px 2px rgba(46, 58, 70, 0.06), 0 1px 3px rgba(46, 58, 70, 0.05);
+  transition: transform 0.15s var(--sortie-douce), background 0.2s;
+}
+
+.lienAnalyser svg {
+  color: var(--blanc);
+}
+
+.lienAnalyser:hover {
+  background: #095a1e;
+  color: var(--blanc);
+}
+
+.lienAnalyser:active {
+  transform: scale(0.97);
+}
+
+.utilisateur {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  padding: var(--e3);
+  border-radius: var(--rayon-bouton);
+  background: var(--fond);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--vert-clair);
+  color: var(--vert-foret);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.utilisateurTexte {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.utilisateurTexte strong {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.utilisateurTexte span {
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.sortir {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--gris);
+  cursor: pointer;
+}
+
+.sortir:hover {
+  background: var(--vert-clair);
+  color: var(--vert-foret);
+}
+
+@keyframes souffle {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 6px 18px rgba(11, 102, 35, 0.35);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(11, 102, 35, 0.35), 0 0 0 8px rgba(166, 226, 46, 0.25);
+  }
+}
+
+@keyframes entree {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

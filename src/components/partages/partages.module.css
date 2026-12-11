@@ -1,0 +1,242 @@
+.bloc {
+  display: grid;
+  gap: var(--e3);
+  padding: var(--e4) 20px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre);
+}
+
+.titre {
+  margin: 0;
+  font-size: 24px;
+}
+
+.intro {
+  margin: 0;
+  font-size: 15px;
+  color: var(--gris);
+}
+
+.form,
+.lienPret {
+  display: grid;
+  gap: var(--e2);
+}
+
+.label {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.champ,
+.texte {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--e4);
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--rayon-bouton);
+  background: var(--blanc);
+  font-size: 16px;
+}
+
+.texte {
+  min-height: 110px;
+  padding: var(--e3) var(--e4);
+  resize: vertical;
+}
+
+.champ:focus,
+.texte:focus {
+  outline: none;
+  border-color: var(--vert-naturel);
+}
+
+.ok {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-weight: 700;
+  color: var(--normal-texte);
+}
+
+.erreur {
+  margin: 0;
+  padding: var(--e2) var(--e3);
+  border-radius: 10px;
+  background: var(--verifier-fond);
+  color: var(--verifier-texte);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.lienBoite {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  padding: 0 var(--e3);
+  min-height: 48px;
+  border: 1.5px dashed var(--vert-naturel);
+  border-radius: var(--rayon-bouton);
+  background: var(--vert-clair);
+  color: var(--vert-foret);
+}
+
+.lienBoite input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  color: var(--ardoise);
+}
+
+.boutons {
+  display: grid;
+  gap: var(--e2);
+}
+
+.whatsapp {
+  background: #1f8f4e;
+  border-color: #1f8f4e;
+}
+
+.whatsapp:hover {
+  background: #17723e;
+}
+
+.liste {
+  display: grid;
+  gap: var(--e2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partage {
+  display: grid;
+  gap: 6px;
+  padding: var(--e3);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+}
+
+.partageTete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--e2);
+  font-size: 14px;
+}
+
+.etat {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--vert-clair);
+  color: var(--vert-foret);
+}
+
+.etatFini {
+  background: #eef0f2;
+  color: var(--gris);
+}
+
+.revoquer {
+  border: 0;
+  background: transparent;
+  color: var(--erreur);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.avis {
+  display: grid;
+  gap: 4px;
+  padding: var(--e3);
+  border-radius: 10px;
+  background: var(--vert-clair);
+  animation: apparait 0.5s var(--sortie-douce);
+}
+
+.avis_a_corriger {
+  background: var(--surveiller-fond);
+}
+
+.avis_inconclusif {
+  background: #eef0f2;
+}
+
+.avisTitre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.avis p {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Choix du verdict (conseiller) */
+.verdicts {
+  display: grid;
+  gap: var(--e2);
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.verdicts legend {
+  font-weight: 600;
+  margin-bottom: var(--e2);
+}
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  min-height: 52px;
+  padding: 0 var(--e4);
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--rayon-bouton);
+  cursor: pointer;
+  font-weight: 600;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.verdict:has(input:checked) {
+  border-color: var(--vert-foret);
+  background: var(--vert-clair);
+}
+
+.verdict input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--vert-foret);
+}
+
+.piege {
+  position: absolute;
+  left: -9999px;
+}
+
+@media (min-width: 600px) {
+  .boutons {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@keyframes apparait {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
